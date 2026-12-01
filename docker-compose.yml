@@ -1,0 +1,52 @@
+services:
+  # ── Backend (FastAPI) ──────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: leadflow-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    volumes:
+      - leads_data:/app/data
+    ports:
+      - "8000:8000"
+    networks:
+      - leadflow
+    healthcheck:
+      # Use Python (always available) instead of curl
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  # ── Frontend (React → Nginx) ───────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: leadflow-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80" # http://localhost:3000 (avoids Windows IIS on port 80)
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - leadflow
+
+# ── Persistent storage for SQLite database ────────────────────────
+volumes:
+  leads_data:
+
+networks:
+  leadflow:
+    driver: bridge
