@@ -35,8 +35,24 @@ def health():
     return {"status": "ok", "version": "1.0.0", "ai": get_provider_info()}
 
 
-@app.get("/test-ai")
-async def test_ai():
+@app.get("/test-email")
+async def test_email():
+    """Test SMTP email sending — shows exact error if it fails."""
+    from app.services.email_sender import send_email
+    from app.core.config import settings
+    result = await send_email(
+        to_email=settings.SMTP_USER,   # send test to yourself
+        subject="LeadFlow — SMTP Test",
+        body="If you receive this, email sending is working correctly from Render.",
+    )
+    return {
+        "smtp_user": settings.SMTP_USER,
+        "smtp_host": settings.SMTP_HOST,
+        "smtp_port": settings.SMTP_PORT,
+        "password_set": bool(settings.SMTP_PASSWORD),
+        "password_length": len(settings.SMTP_PASSWORD),
+        "result": result,
+    }
     """Test AI provider directly — shows raw result or error."""
     from app.services.email_writer import draft_email, _detect_provider
     provider = _detect_provider()

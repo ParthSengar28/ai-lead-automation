@@ -16,15 +16,15 @@ async def send_email(to_email: str, subject: str, body: str) -> dict:
             "error": "SMTP credentials not configured. Set SMTP_USER and SMTP_PASSWORD in .env",
         }
 
+    # Gmail App Passwords work with or without spaces — strip them to be safe
+    smtp_password = settings.SMTP_PASSWORD.replace(" ", "")
+
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
     msg["From"] = f"{settings.FROM_NAME} <{settings.FROM_EMAIL}>"
     msg["To"] = to_email
 
-    # Plain text version
     text_part = MIMEText(body, "plain")
-
-    # Simple HTML version
     html_body = body.replace("\n", "<br>")
     html_part = MIMEText(
         f"<html><body style='font-family:Arial,sans-serif;line-height:1.6;max-width:600px'>{html_body}</body></html>",
@@ -39,7 +39,7 @@ async def send_email(to_email: str, subject: str, body: str) -> dict:
             hostname=settings.SMTP_HOST,
             port=settings.SMTP_PORT,
             username=settings.SMTP_USER,
-            password=settings.SMTP_PASSWORD,
+            password=smtp_password,
             start_tls=True,
         )
         return {"success": True, "sent_at": datetime.now(timezone.utc).isoformat()}
