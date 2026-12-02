@@ -21,7 +21,7 @@ from app.core.config import settings
 # ------------------------------------------------------------------
 AGENCY = {
     "name":    "Kahaani Haus",
-    "owner":   "Parth Sengar",
+    "owner":   "Yash Sengar",
     "phone":   "+91 9598564881",
     "website": "https://kahaanihaus.in",
 }
