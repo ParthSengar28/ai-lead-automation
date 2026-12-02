@@ -401,7 +401,12 @@ async def send_email_endpoint(email_id: int, db: Session = Depends(get_db)):
         _log_activity(db, lead.id, "Email sent", f"Subject: {draft.subject}")
         return {"ok": True, "sent_at": result["sent_at"]}
     else:
-        raise HTTPException(status_code=500, detail=result.get("error", "Send failed"))
+        # Return full error detail so it shows in the frontend toast
+        error_msg = result.get("error", "Send failed")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Email send failed: {error_msg}"
+        )
 
 
 # ---------- Website Scraping ----------
