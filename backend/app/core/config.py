@@ -25,13 +25,17 @@ class Settings(BaseSettings):
     # Google Places API (lead discovery)
     GOOGLE_PLACES_API_KEY: str = ""
 
-    # SMTP
+    # SMTP (fallback when BREVO_API_KEY is not set)
     SMTP_HOST: str = "smtp.gmail.com"
     SMTP_PORT: int = 587
     SMTP_USER: str = ""
     SMTP_PASSWORD: str = ""
     FROM_EMAIL: str = ""
-    FROM_NAME: str = "My Agency"
+    FROM_NAME: str = "Kahaani Haus"
+
+    # Brevo HTTP API (recommended for cloud hosting — no SMTP port restrictions)
+    # Get key: brevo.com → account → SMTP & API → API Keys tab → Generate API key
+    BREVO_API_KEY: str = ""
 
     # App
     SECRET_KEY: str = "dev-secret-change-me"
