@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     # Get key: brevo.com → account → SMTP & API → API Keys tab → Generate API key
     BREVO_API_KEY: str = ""
 
+    # Resend HTTP API (alternative to Brevo — resend.com, 3000 free emails/month)
+    # Get key: resend.com → API Keys → Create API Key
+    RESEND_API_KEY: str = ""
+
     # App
     SECRET_KEY: str = "dev-secret-change-me"
     DATABASE_URL: str = "sqlite:///./leads.db"   # overridden to /app/data/leads.db in Docker
