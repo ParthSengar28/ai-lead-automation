@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     # Get key: resend.com → API Keys → Create API Key
     RESEND_API_KEY: str = ""
 
+    # SMTP2GO HTTP API (best for Render free tier — smtp2go.com, 1000 free emails/month)
+    # Get key: smtp2go.com → Settings → API Keys → Add API Key
+    SMTP2GO_API_KEY: str = ""
+
     # App
     SECRET_KEY: str = "dev-secret-change-me"
     DATABASE_URL: str = "sqlite:///./leads.db"   # overridden to /app/data/leads.db in Docker
