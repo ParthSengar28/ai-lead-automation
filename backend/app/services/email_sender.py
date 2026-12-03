@@ -45,7 +45,6 @@ async def send_email(to_email: str, subject: str, body: str) -> dict:
 # Sign up: smtp2go.com | 1,000 free emails/month
 # ------------------------------------------------------------------
 async def _send_via_smtp2go(to_email: str, subject: str, body: str) -> dict:
-    html_body = body.replace("\n", "<br>")
     try:
         async with httpx.AsyncClient(timeout=30) as client:
             resp = await client.post(
@@ -56,11 +55,7 @@ async def _send_via_smtp2go(to_email: str, subject: str, body: str) -> dict:
                     "sender": f"{settings.FROM_NAME} <{settings.FROM_EMAIL}>",
                     "subject": subject,
                     "text_body": body,
-                    "html_body": (
-                        f"<html><body style='font-family:Arial,sans-serif;"
-                        f"line-height:1.6;max-width:600px;margin:0 auto;padding:20px'>"
-                        f"{html_body}</body></html>"
-                    ),
+                    # No html_body — plain text emails land in Primary, not Promotions
                 },
             )
         data = resp.json()
