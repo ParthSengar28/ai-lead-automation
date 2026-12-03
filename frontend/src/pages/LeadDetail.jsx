@@ -45,15 +45,15 @@ export default function LeadDetail() {
   if (!lead) return <div className="p-6 text-gray-400">Lead not found</div>
 
   return (
-    <div className="p-6 space-y-5 max-w-5xl">
+    <div className="page-padding space-y-5 max-w-5xl">
       {/* Back + Header */}
       <div>
         <button onClick={() => navigate('/leads')} className="btn-ghost mb-3 -ml-2">
           <ArrowLeft size={15} /> Back to CRM
         </button>
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-white">{lead.business_name}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-white">{lead.business_name}</h1>
             <div className="flex items-center gap-3 mt-1 flex-wrap">
               {lead.industry && (
                 <span className="text-gray-400 text-sm flex items-center gap-1">
@@ -70,9 +70,9 @@ export default function LeadDetail() {
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <select
-              className="input w-44 text-sm"
+              className="input sm:w-44 text-sm"
               value={lead.status}
               onChange={(e) => updateMutation.mutate({ status: e.target.value })}
             >
